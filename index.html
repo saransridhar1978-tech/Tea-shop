@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shanmuga Coffee Bar — Billing System</title>
+  <meta name="description" content="Traditional South Indian cafe billing system for Shanmuga Coffee Bar. Order tea, coffee, vada, bonda and more." />
+  <meta name="theme-color" content="#4E0F0F" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="header">
+    <div class="header-pattern"></div>
+    <div class="header-inner">
+
+      <!-- Brand -->
+      <div class="cafe-brand">
+        <div class="cafe-logo-icon">☕</div>
+        <div class="cafe-title-block">
+          <div class="cafe-name">Shanmuga Coffee Bar</div>
+          <div class="cafe-tagline">🌼 Authentic South Indian Taste Since 1985 🌼</div>
+        </div>
+      </div>
+
+      <!-- Header Info -->
+      <div class="header-info">
+        <div class="header-stats">
+          <div class="stat-pill">
+            <span class="value" id="stat-orders">0</span>
+            <span class="label">Today's Orders</span>
+          </div>
+          <div class="stat-pill">
+            <span class="value" id="stat-revenue">₹0</span>
+            <span class="label">Today's Revenue</span>
+          </div>
+        </div>
+        <div class="header-date-time">
+          <div class="date" id="live-date">—</div>
+          <div class="time" id="live-clock">—</div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Kolam Decorative Border -->
+  <div class="kolam-border"></div>
+
+  <!-- ══════════════════════════════════════
+       NAVIGATION TABS
+  ══════════════════════════════════════ -->
+  <nav class="main-nav" role="navigation" aria-label="Main navigation">
+    <button class="nav-tab active" data-tab="menu" id="tab-menu">
+      🍽️ &nbsp;Menu &amp; Billing
+    </button>
+    <button class="nav-tab" data-tab="dashboard" id="tab-dashboard">
+      📊 &nbsp;Sales Dashboard
+    </button>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       MAIN APP LAYOUT
+  ══════════════════════════════════════ -->
+  <main class="app-layout" id="app-layout">
+
+    <!-- ── LEFT: Menu Panel ── -->
+    <section class="menu-panel" id="menu-panel" aria-label="Menu">
+
+      <!-- Toolbar: Search + Category Chips -->
+      <div class="menu-toolbar">
+        <div class="search-bar">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Search menu items…"
+            aria-label="Search menu"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+
+      <div class="category-chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+
+      <div class="menu-section-title">Our Menu</div>
+
+      <!-- Product Grid -->
+      <div class="product-grid" id="product-grid" role="list" aria-label="Menu items"></div>
+
+    </section>
+
+    <!-- ── RIGHT: Cart Panel ── -->
+    <aside class="cart-panel" id="cart-panel" aria-label="Cart">
+
+      <div class="cart-header">
+        <div class="cart-title">
+          🛒 &nbsp;Your Order
+          <span class="cart-count-badge" id="cart-count-badge">0</span>
+        </div>
+        <button class="clear-cart-btn" id="clear-cart-btn" style="display:none" aria-label="Clear cart">
+          🗑️ Clear
+        </button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="cart-items" id="cart-items-list">
+        <!-- items rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div class="cart-empty" id="cart-empty">
+        <div class="empty-icon">🛍️</div>
+        <p>Your cart is empty.<br />Select items from the menu to start your order!</p>
+      </div>
+
+      <!-- Footer: Totals + Checkout -->
+      <div class="cart-footer">
+        <div class="cart-totals">
+          <div class="total-row subtotal">
+            <span>Subtotal</span>
+            <span id="subtotal-val">₹0.00</span>
+          </div>
+          <div class="total-row">
+            <span>CGST (2.5%)</span>
+            <span id="cgst-val">₹0.00</span>
+          </div>
+          <div class="total-row">
+            <span>SGST (2.5%)</span>
+            <span id="sgst-val">₹0.00</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total</span>
+            <span id="total-val">₹0.00</span>
+          </div>
+        </div>
+        <button class="checkout-btn" id="checkout-btn" disabled aria-label="Proceed to checkout">
+          🧾 &nbsp;Generate Bill
+        </button>
+      </div>
+
+    </aside>
+
+    <!-- ── FULL-WIDTH: Dashboard Panel ── -->
+    <section class="dashboard-panel" id="dashboard-panel" aria-label="Sales Dashboard">
+
+      <h1 class="dashboard-heading">📊 Sales Dashboard</h1>
+
+      <!-- Stats Grid -->
+      <div class="dash-stats-grid">
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">All-Time Orders</div>
+          <div class="dash-stat-value" id="dash-total-orders">0</div>
+          <div class="dash-stat-sub">Total invoices generated</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Today's Orders</div>
+          <div class="dash-stat-value" id="dash-today-orders">0</div>
+          <div class="dash-stat-sub">Orders placed today</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Total Revenue</div>
+          <div class="dash-stat-value" id="dash-total-revenue">₹0</div>
+          <div class="dash-stat-sub">Cumulative earnings</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Today's Revenue</div>
+          <div class="dash-stat-value" id="dash-today-revenue">₹0</div>
+          <div class="dash-stat-sub">Earnings since midnight</div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dash-stat-label">Best Seller</div>
+          <div class="dash-stat-value" style="font-size:18px" id="dash-best-seller">—</div>
+          <div class="dash-stat-sub">Most ordered item</div>
+        </div>
+      </div>
+
+      <!-- Transaction History -->
+      <div class="history-table-wrap">
+        <div class="history-table-header">
+          <span>🧾 Transaction History</span>
+          <span style="font-size:12px;font-family:'Poppins',sans-serif;font-weight:400;opacity:0.7">Last 50 orders</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="history-table" aria-label="Transaction history">
+            <thead>
+              <tr>
+                <th>Invoice #</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr><td colspan="6" style="text-align:center;padding:30px;color:var(--text-light)">No transactions yet. Start billing! ☕</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       CHECKOUT MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal-box">
+
+      <div class="modal-header">
+        <span class="modal-title">🧾 Bill Preview</span>
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- Receipt -->
+        <div id="receipt-content">
+          <div class="receipt-header">
+            <div class="receipt-cafe-name">☕ Shanmuga Coffee Bar</div>
+            <div class="receipt-cafe-tagline">Authentic South Indian Taste</div>
+            <div class="receipt-info">📞 +91 98765 43210 &nbsp;|&nbsp; 📍 Anna Nagar, Chennai</div>
+            <div class="receipt-info">GSTIN: 33ABCDE1234F1Z5</div>
+          </div>
+
+          <div class="receipt-meta">
+            <div class="receipt-meta-item">
+              <div class="label">Invoice No.</div>
+              <div class="value" id="receipt-invoice-no">—</div>
+            </div>
+            <div class="receipt-meta-item">
+              <div class="label">Date &amp; Time</div>
+              <div class="value" id="receipt-datetime">—</div>
+            </div>
+          </div>
+
+          <table class="receipt-items-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th style="text-align:center">Qty</th>
+                <th style="text-align:right">Rate</th>
+                <th style="text-align:right">Amount</th>
+              </tr>
+            </thead>
+            <tbody id="receipt-items-body"></tbody>
+          </table>
+
+          <div class="receipt-totals">
+            <div class="receipt-total-row">
+              <span>Subtotal</span>
+              <span id="r-subtotal">₹0.00</span>
+            </div>
+            <div class="receipt-total-row">
+              <span>CGST @ 2.5%</span>
+              <span id="r-cgst">₹0.00</span>
+            </div>
+            <div class="receipt-total-row">
+              <span>SGST @ 2.5%</span>
+              <span id="r-sgst">₹0.00</span>
+            </div>
+            <div class="receipt-total-row grand">
+              <span>GRAND TOTAL</span>
+              <span id="r-total">₹0.00</span>
+            </div>
+          </div>
+
+          <div class="receipt-footer">
+            🙏 Thank you for visiting Shanmuga Coffee Bar!<br />
+            "Where every sip tells a story"<br />
+            Come again soon ☕🌼
+          </div>
+        </div>
+
+        <!-- Payment Selection -->
+        <div class="payment-section">
+          <div class="payment-label">💳 Select Payment Method</div>
+          <div class="payment-methods">
+            <button class="pay-method-btn selected" data-method="cash">
+              <span class="pay-icon">💵</span> Cash
+            </button>
+            <button class="pay-method-btn" data-method="upi">
+              <span class="pay-icon">📱</span> UPI
+            </button>
+            <button class="pay-method-btn" data-method="card">
+              <span class="pay-icon">💳</span> Card
+            </button>
+          </div>
+
+          <div class="modal-action-btns">
+            <button class="btn-print" id="print-btn">
+              🖨️ Print
+            </button>
+            <button class="btn-confirm" id="confirm-payment-btn">
+              ✅ Confirm &amp; Bill
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SUCCESS OVERLAY
+  ══════════════════════════════════════ -->
+  <div class="success-overlay" id="success-overlay">
+    <div class="success-circle">✅</div>
+    <div class="success-text">Payment Successful!</div>
+    <div class="success-sub" id="success-inv"></div>
+    <div class="success-sub" style="font-size:22px;font-weight:700;margin-top:8px" id="success-total"></div>
+    <div class="success-sub" style="margin-top:16px">🙏 Thank you! Have a great day!</div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       TOAST CONTAINER
+  ══════════════════════════════════════ -->
+  <div id="toast-container" role="status" aria-live="polite"></div>
+
+  <!-- ══════════════════════════════════════
+       PRINT AREA (hidden, for future use)
+  ══════════════════════════════════════ -->
+  <div id="print-area"></div>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
